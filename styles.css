@@ -1,0 +1,160 @@
+:root {
+	--bg: #0f1115;
+	--panel: #141824;
+	--text: #e6e9ef;
+	--muted: #a0a6b3;
+	--accent: #4f8cff;
+	--border: #252b3a;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 16px;
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.app-header h1 {
+	font-size: 20px;
+	margin: 0;
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+select, input, button {
+	background: var(--panel);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 8px 10px;
+}
+
+button {
+	background: var(--accent);
+	border: none;
+	color: white;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.gantt-section {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 8px;
+	margin-bottom: 16px;
+	overflow: hidden;
+}
+
+#gantt {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	padding: 8px 4px 4px 4px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.legend-swatch {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	border: 1px solid var(--border);
+}
+
+.table-section {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.table-section h2 {
+	margin: 12px 12px 0 12px;
+	font-size: 16px;
+	color: var(--muted);
+}
+
+.table-wrapper {
+	overflow-x: auto;
+	padding: 12px;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+thead th {
+	text-align: left;
+	color: var(--muted);
+	font-weight: 600;
+	border-bottom: 1px solid var(--border);
+	padding: 10px 8px;
+}
+
+tbody td {
+	border-bottom: 1px solid var(--border);
+	padding: 8px;
+}
+
+tbody tr:hover {
+	background: rgba(255, 255, 255, 0.03);
+}
+
+td.actions {
+	white-space: nowrap;
+}
+
+.danger {
+	background: #ef4444;
+}
+
+/* Frappe Gantt overrides (dark) */
+.gantt .bar {
+	stroke: rgba(0,0,0,0.2);
+}
+.gantt .grid .row, .gantt .grid .header, .gantt .grid .tick {
+	stroke: var(--border);
+}
+.gantt .today-highlight {
+	fill: rgba(255,255,255,0.04);
+}
+.gantt .lower-text, .gantt .upper-text, .gantt .bar-label, .gantt .x-tick, .gantt .y-tick {
+	fill: var(--text);
+}
+

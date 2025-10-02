@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Планирование производственных линий — Диаграмма Ганта + Таблица</title>
+    <link rel="stylesheet" href="https://unpkg.com/frappe-gantt/dist/frappe-gantt.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1>Планирование производственных линий</h1>
+        <div class="controls">
+          <label>
+            Режим шкалы:
+            <select id="view-mode">
+              <option value="Day">День</option>
+              <option value="Week" selected>Неделя</option>
+              <option value="Month">Месяц</option>
+            </select>
+          </label>
+          <label>
+            Сортировка:
+            <select id="sort-by">
+              <option value="none" selected>Без сортировки</option>
+              <option value="start">По началу</option>
+              <option value="line">По линии</option>
+            </select>
+          </label>
+          <button id="add-task" type="button">Добавить задание</button>
+        </div>
+      </header>
+
+      <section class="gantt-section">
+        <div id="gantt"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <section class="table-section">
+        <h2>Задания (редактируйте поля — диаграмма обновится)</h2>
+        <div class="table-wrapper">
+          <table id="task-table">
+            <thead>
+              <tr>
+                <th style="width: 120px;">ID</th>
+                <th>Название</th>
+                <th style="width: 140px;">Линия</th>
+                <th style="width: 150px;">Начало</th>
+                <th style="width: 150px;">Окончание</th>
+                <th style="width: 120px;">Прогресс %</th>
+                <th>Зависимости (ID, через запятую)</th>
+                <th style="width: 90px;">Действия</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/frappe-gantt/dist/frappe-gantt.umd.js"></script>
+    <script defer src="./app.js"></script>
+  </body>
+  </html>
+
