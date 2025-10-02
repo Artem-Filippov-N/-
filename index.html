@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планирование производственных линий</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/frappe-gantt/0.6.1/frappe-gantt.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Планирование производственных линий</h1>
+    <div class="toolbar">
+      <button id="add-row" type="button">Добавить</button>
+      <button id="delete-rows" type="button">Удалить</button>
+      <span class="sep"></span>
+      <button id="save" type="button">Сохранить</button>
+      <button id="load" type="button">Загрузить</button>
+      <button id="sample" type="button">Пример</button>
+      <button id="clear" type="button">Очистить</button>
+      <span class="sep"></span>
+      <label for="view-mode">Масштаб:</label>
+      <select id="view-mode">
+        <option value="Day">День</option>
+        <option value="Week">Неделя</option>
+        <option value="Month" selected>Месяц</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="gantt-section">
+      <div id="gantt"></div>
+    </section>
+    <section class="table-section">
+      <table id="task-table">
+        <thead>
+          <tr>
+            <th class="col-select">✓</th>
+            <th class="col-id">ID</th>
+            <th>Наименование</th>
+            <th>Начало</th>
+            <th>Конец</th>
+            <th>Ресурс</th>
+            <th>Зависимости</th>
+            <th>Прогресс, %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div id="status" class="status"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/frappe-gantt/0.6.1/frappe-gantt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+<!--
+  Используется Frappe Gantt (MIT) через CDN. Редактируемая таблица ниже позволяет
+  менять задачи, а диаграмма Ганта синхронизируется в обе стороны.
+-->
+</html>
+
